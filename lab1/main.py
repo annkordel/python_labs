@@ -22,7 +22,7 @@ def collect_information(file_path: str) -> dict:
                     continue
 
                 station_bytes, semicolon, temperature_bytes=line.partition(b";")
-            
+
                 if not station_bytes or not temperature_bytes:
                     continue
                 temperature= int(temperature_bytes.replace(b".", b""))
@@ -41,14 +41,14 @@ def collect_information(file_path: str) -> dict:
     return information
 
 def print_information(information:dict) -> None:
-        for station_bytes in sorted(information, key = lambda x: x.decode("utf-8", errors="ignore")):
-            inf_of_station=information[station_bytes]
-            mean = ((2 * inf_of_station[1] + inf_of_station[2]) // (2 * inf_of_station[2])) / 10
-            station = station_bytes.decode("utf-8", errors="ignore")
-            print(f"{station};{inf_of_station[0]/10:.1f};{mean:.1f};{inf_of_station[3]/10:.1f}")
+     for station_bytes in sorted(information, key = lambda x: x.decode("utf-8", errors="ignore")):
+        inf_of_station=information[station_bytes]
+        mean = ((2 * inf_of_station[1] + inf_of_station[2]) // (2 * inf_of_station[2])) / 10
+        station = station_bytes.decode("utf-8", errors="ignore")
+        print(f"{station};{inf_of_station[0]/10:.1f};{mean:.1f};{inf_of_station[3]/10:.1f}")
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
+    if len(sys.argv) !=2:
         print("Ошибка: файл не передан", file=sys.stderr)
         sys.exit(1)
     else:
