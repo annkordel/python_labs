@@ -35,7 +35,8 @@ class StationStats:
 
     @property
     def mean(self) -> float:
-        return ((2 * self._sum + self._count) // (2 * self._count)) / 10
+        mean_int = ((2 * self._sum + self._count) // (2 * self._count))
+        return mean_int/10
 
     def __repr__(self)->str:
         return f"{self.min / 10:.1f};{self.mean:.1f};{self.max / 10:.1f}"
