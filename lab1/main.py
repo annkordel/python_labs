@@ -1,7 +1,8 @@
 import sys
+from stats import StationStats
 sys.stdout.reconfigure(encoding='utf-8')
-def collect_information(file_path: str) -> dict:
-    information = {}
+def collect_info(file_path: str) -> dict:
+    info = {}
 
     with open(file_path, "rb") as f:
         tail = b""
@@ -27,25 +28,23 @@ def collect_information(file_path: str) -> dict:
                     continue
                 temperature= int(temperature_bytes.replace(b".", b""))
 
-                if station_bytes not in information :
-                    information[station_bytes]=[temperature, temperature, 1, temperature]
+                station = info.get(station_bytes)
+                if station is None:
+                    info[station_bytes] = StationStats(temperature)
                 else:
-                    inf_of_station = information[station_bytes]
-                    inf_of_station[1]+=temperature
-                    inf_of_station[2]+=1
-                    if inf_of_station[0]> temperature:
-                        inf_of_station[0]=temperature
-                    if inf_of_station[3]<temperature:
-                        inf_of_station[3]=temperature
+                    if temperature < station._min:
+                        station._min = temperature
+                    if temperature > station._max:
+                        station._max = temperature
+                    station._sum += temperature
+                    station._count += 1
 
-    return information
+    return info
 
-def print_information(information:dict) -> None:
-     for station_bytes in sorted(information, key = lambda x: x.decode("utf-8", errors="ignore")):
-        inf_of_station=information[station_bytes]
-        mean = ((2 * inf_of_station[1] + inf_of_station[2]) // (2 * inf_of_station[2])) / 10
+def print_info(info: dict) -> None:
+    for station_bytes in sorted(info, key=lambda x: x.decode("utf-8", errors="ignore")):
         station = station_bytes.decode("utf-8", errors="ignore")
-        print(f"{station};{inf_of_station[0]/10:.1f};{mean:.1f};{inf_of_station[3]/10:.1f}")
+        print(f"{station};{info[station_bytes]}")
 
 if __name__ == "__main__":
     if len(sys.argv) !=2:
@@ -54,7 +53,7 @@ if __name__ == "__main__":
     else:
         try:
             file_path=sys.argv[1]
-            print_information(collect_information(file_path))
+            print_info(collect_info(file_path))
         except FileNotFoundError:
             print("Ошибка: файл не найден", file=sys.stderr)
             sys.exit(1)
