@@ -32,7 +32,12 @@ def collect_info(file_path: str) -> dict:
                 if station is None:
                     info[station_bytes] = StationStats(temperature)
                 else:
-                    station.update(temperature)
+                    if temperature < station._min:
+                        station._min = temperature
+                    if temperature > station._max:
+                        station._max = temperature
+                    station._sum += temperature
+                    station._count += 1
 
     return info
 
