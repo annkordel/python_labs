@@ -182,7 +182,7 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
   4.95 seconds - E:\python_lab\lab1\main.py:5 - collect_info
 
 
-### Профилизация версии с изменением статистики в мейне, а не в классе 
+### Профилирование версии с изменением статистики в мейне, а не в классе 
 
 Время выполнения measurements_10m.txt  
 Seconds           : 5
@@ -280,3 +280,14 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
     44         1         23.0     23.0      0.0      return info
 
   4.19 seconds - E:\python_lab\lab1\main.py:5 - collect_info
+
+### Профилирование версии с многопроцессорностью (c update)
+
+
+Время выполнения measurements_10m.txt  
+Seconds           : 3
+Milliseconds      : 585
+Время выполнения measurements_100m.txt
+Seconds           : 32
+Milliseconds      : 286
+
