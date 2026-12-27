@@ -111,6 +111,27 @@ Ordered by: internal time
       411    0.003    0.000    0.003    0.000 {built-in method builtins.print}
       411    0.001    0.000    0.001    0.000 stats.py:41(__repr__)
         1    0.001    0.001    2.390    2.390 main.py:1(<module>)
+        1    0.000    0.000    0.005    0.005 main.py:39(print_info)
+      822    0.000    0.000    0.000    0.000 {method 'decode' of 'bytes' objects}
+      411    0.000    0.000    0.000    0.000 stats.py:36(mean)
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}
+        2    0.000    0.000    0.000    0.000 {method '__exit__' of '_io._IOBase' objects}
+      411    0.000    0.000    0.000    0.000 main.py:40(<lambda>)
+        1    0.000    0.000    0.000    0.000 {built-in method _io.open}
+        1    0.000    0.000    0.000    0.000 {built-in method _io.open_code}
+        3    0.000    0.000    0.000    0.000 {built-in method nt.stat}
+      411    0.000    0.000    0.000    0.000 stats.py:24(min)
+      411    0.000    0.000    0.000    0.000 stats.py:28(max)
+        1    0.000    0.000    0.000    0.000 {built-in method marshal.loads}
+      411    0.000    0.000    0.000    0.000 stats.py:4(__init__)
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.__build_class__}
+        5    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:101(_path_join)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        1    0.000    0.000    0.000    0.000 {method 'reconfigure' of '_io.TextIOWrapper' objects}
+        1    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1094(get_code)
+       15    0.000    0.000    0.000    0.000 {method 'pop' of 'list' objects}
+        1    0.000    0.000    0.001    0.001 <frozen importlib._bootstrap>:1358(_find_and_load)
+      2/1    0.000    0.000    2.390    2.390 {built-in method builtins.exec}
 
 
 
@@ -187,7 +208,26 @@ Ordered by: internal time
       411    0.001    0.000    0.001    0.000 stats.py:41(__repr__)
         1    0.000    0.000    0.005    0.005 main.py:44(print_info)
       822    0.000    0.000    0.000    0.000 {method 'decode' of 'bytes' objects}
-       
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}
+      411    0.000    0.000    0.000    0.000 stats.py:36(mean)
+        1    0.000    0.000    0.000    0.000 {built-in method _io.open_code}
+        2    0.000    0.000    0.000    0.000 {method '__exit__' of '_io._IOBase' objects}
+      411    0.000    0.000    0.000    0.000 main.py:45(<lambda>)
+        1    0.000    0.000    0.000    0.000 {built-in method _io.open}
+        3    0.000    0.000    0.000    0.000 {built-in method nt.stat}
+      411    0.000    0.000    0.000    0.000 stats.py:28(max)
+      411    0.000    0.000    0.000    0.000 stats.py:4(__init__)
+      411    0.000    0.000    0.000    0.000 stats.py:24(min)
+        1    0.000    0.000    0.000    0.000 {built-in method marshal.loads}
+        5    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:101(_path_join)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+       15    0.000    0.000    0.000    0.000 {method 'pop' of 'list' objects}
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.__build_class__}
+        1    0.000    0.000    0.000    0.000 {method 'reconfigure' of '_io.TextIOWrapper' objects}
+        1    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1094(get_code)
+        1    0.000    0.000    0.001    0.001 <frozen importlib._bootstrap>:1358(_find_and_load)
+      2/1    0.000    0.000    2.171    2.171 {built-in method builtins.exec}
+
 
 
 Timer unit: 1e-07 s
